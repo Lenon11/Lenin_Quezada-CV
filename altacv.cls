@@ -171,7 +171,7 @@
       \mbox{\textcolor{accent}%
       {\BeginAccSupp{method=escape,ActualText={\IfNoValueTF{#1}{\detokenize{#2}}{#1}:\space}}\normalfont #2\EndAccSupp{}}%
       ~%
-      \BeginAccSupp{method=escape,ActualText={#4}}%
+      \BeginAccSupp{method=escape,ActualText={#3}}% ATS: texto plano, sin prefijos mailto:/tel:
       \href{#4}{\utffriendlydetokenize{#3}}%
       \EndAccSupp{}%
       \hspace{2em}}%

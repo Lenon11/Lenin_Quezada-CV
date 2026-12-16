@@ -37,6 +37,8 @@
 \fi
 \usepackage{ragged2e}
 \usepackage{microtype}
+% ATS: sin ligaduras fi/fl/ff (si no, "financiero" se extrae como "ﬁnanciero" y no coincide en búsquedas)
+\DisableLigatures[f]{encoding = *, family = *}
 \usepackage{needspace}
 
 % Evitar renglones sueltos al inicio o final de página
@@ -46,9 +48,19 @@
 % ---- Macro de traducción: \tr{español}{inglés} ----
 \newcommand{\tr}[2]{\ifEN #2\else #1\fi}
 
+% ATS: etiquetas ocultas de fecha/ubicación en el idioma del CV
+\ifEN\else
+  \renewcommand{\datename}{Fecha}
+  \renewcommand{\locationname}{Ubicación}
+\fi
+
+% ATS: LinkedIn y GitHub se muestran (y se extraen) como URL completa
+\NewInfoField*{linkedin}{\faLinkedin}
+\NewInfoField*{github}{\faGithub}
+
 % ---- Optimización de espacio (mismo estilo, ritmo vertical más compacto) ----
 % Compactar listas
-\setlist[itemize]{leftmargin=1.2em, topsep=1pt, partopsep=0pt, itemsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=1pt, partopsep=0pt, itemsep=2pt, parsep=0pt}
 
 % Encabezado de sección con menos aire (bigskip -> medskip, medskip -> smallskip)
 \renewcommand{\cvsection}[2][]{%
@@ -119,19 +131,19 @@
 \justifying
 
 \name{Lenin Adair Quezada Gómez}
-\tagline{\tr{Ingeniería Financiera}{Financial Engineering} | Business Intelligence | Data Science | Software Development}
+\tagline{\tr{Ingeniero Financiero | Analista de Datos | Machine Learning | Business Intelligence}{Financial Engineer | Data Analyst | Machine Learning | Business Intelligence}}
 
 \personalinfo{
   \email{quezada.lenin@outlook.com}
-  \phone{+52 33 14185861}
+  \phone{+52 33 1418 5861}
   \location{\tr{Guadalajara, Jalisco, México}{Guadalajara, Jalisco, Mexico}}
-  \linkedin{lenin-quezada-6b77a63a8}
-  \github{Lenon11}
+  \linkedin{linkedin.com/in/lenin-quezada-6b77a63a8}{https://linkedin.com/in/lenin-quezada-6b77a63a8}
+  \github{github.com/Lenon11}{https://github.com/Lenon11}
 }
 
 \makecvheader
 
-\columnratio{0.72}
+\columnratio{0.70}
 
 \begin{paracol}{2}
 
@@ -140,11 +152,10 @@
 \cvsection{\tr{Perfil}{Profile}}
 
 \tr{%
-\textbf{Ingeniero Financiero} con experiencia en \textbf{inteligencia de negocios, ciencia de datos y desarrollo de software}. Actualmente desarrollo tableros de Power BI, modelos de pronóstico y la asignación de cuotas de venta de millones de pesos para una marca de retail con más de 400 puntos de venta. Durante 9 años trabajé en una empresa de servicios tecnológicos, donde pasé de técnico de reparación a desarrollar el sistema para digitalizar su operación. Cuento con una formación sólida en finanzas cuantitativas y riesgo crediticio.%
+Soy \textbf{Ingeniero Financiero} enfocado en \textbf{análisis de datos y machine learning}. Desarrollo modelos de pronóstico de venta, análisis de precios y promociones, y tableros de Power BI para la dirección de una marca de retail con más de 400 puntos de venta, desde la extracción de datos en SQL Server hasta la recomendación de negocio. Combino la formación financiera con experiencia práctica en desarrollo de software.%
 }{%
-\textbf{Financial Engineer} with experience in \textbf{business intelligence, data science, and software development}. I currently build Power BI dashboards, forecasting models, and the allocation of multi-million-peso sales quotas for a retail brand with over 400 points of sale. Over 9 years at a technology services company, I grew from repair technician to developing the system to digitize its operations. I have a strong foundation in quantitative finance and credit risk.%
+I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine learning}. I build sales forecasting models, pricing and promotion analyses, and Power BI dashboards for the leadership of a retail brand with over 400 points of sale, from SQL Server data extraction to business recommendations. I combine a finance background with hands-on software development experience.%
 }
-
 
 %==================== EDUCACIÓN ====================
 
@@ -152,16 +163,12 @@
 
 \cvevent{\tr{Ingeniería Financiera}{Financial Engineering}}{ITESO Universidad Jesuita de Guadalajara}{2022 -- 2026}{}
 \begin{itemize}
-\item \textbf{\tr{Promedio: 95.0 / 100.}{GPA: 95.0 / 100.}}
-\item \tr{Áreas relevantes: finanzas cuantitativas, riesgo de crédito, econometría, machine learning, ciencia de datos, optimización y programación.}{Relevant areas: quantitative finance, credit risk, econometrics, machine learning, data science, optimization, and programming.}
+\item \textbf{\tr{Promedio: 95.0 / 100.}{GPA: 95.0 / 100.}} \tr{Áreas: finanzas cuantitativas, riesgo de crédito, econometría, machine learning, ciencia de datos y optimización.}{Areas: quantitative finance, credit risk, econometrics, machine learning, data science, and optimization.}
 \end{itemize}
-
-\divider
 
 \cvevent{\tr{Tecnólogo en Sistemas Informáticos}{Computer Systems Technologist}}{Escuela Politécnica de Guadalajara}{2018 -- 2022}{}
 \begin{itemize}
-\item \textbf{\tr{Promedio: 96.0 / 100.}{GPA: 96.0 / 100.}}
-\item \tr{Formación en programación en C y desarrollo web (HTML, CSS y JavaScript).}{Training in C programming and web development (HTML, CSS, and JavaScript).}
+\item \textbf{\tr{Promedio: 96.0 / 100.}{GPA: 96.0 / 100.}} \tr{Programación en C y desarrollo web.}{C programming and web development.}
 \end{itemize}
 
 %==================== COLUMNA DERECHA ====================
@@ -171,109 +178,69 @@
 
 \cvsection{\tr{Habilidades}{Skills}}
 
-\textbf{\tr{Lenguajes:}{Languages:}} Python, SQL, R, MATLAB, JavaScript, TypeScript, HTML, CSS
+\textbf{Machine Learning:} Scikit-learn, PyTorch, Chronos-2, TensorFlow, LightGBM, Prophet, Statsmodels, SciPy
 
 \smallskip
-\textbf{\tr{Herramientas:}{Tools:}} \tr{Excel (avanzado, Solver)}{Excel (advanced, Solver)}, Power BI (Power Query, DAX), SQL Server, PostgreSQL, React, Django, Docker, Git, GitHub, Linux, Terminal (CLI)
+\textbf{\tr{Datos y BI:}{Data \& BI:}} Python (Pandas, NumPy, Matplotlib, Seaborn), SQL Server, PostgreSQL, Power BI (DAX, Power Query), \tr{Excel avanzado (Solver)}{advanced Excel (Solver)}
 
 \smallskip
-\textbf{\tr{Librerías:}{Libraries:}} Pandas, NumPy, Matplotlib, Seaborn, SciPy, Statsmodels, Scikit-learn, LightGBM, Prophet, TensorFlow, yfinance
+\textbf{\tr{Métodos:}{Methods:}} \tr{regresión, ensambles (stacking), series de tiempo, filtro de Kalman, elasticidad de precio, optimización}{regression, ensembles (stacking), time series, Kalman filter, price elasticity, optimization}
 
 \smallskip
-\textbf{\tr{IA aplicada:}{Applied AI:}} \tr{integración de herramientas de IA en el flujo de desarrollo y análisis}{integration of AI tools into development and analysis workflows}
+\textbf{\tr{Desarrollo:}{Development:}} R, MATLAB, JavaScript, TypeScript, React, Django, Docker, Git, Linux
 
-%==================== ÁREAS DE CONOCIMIENTO ====================
-
-\cvsection{\tr{Áreas Clave}{Key Areas}}
-
-\tr{Análisis financiero}{Financial analysis} \textperiodcentered{} \tr{Riesgo crediticio}{Credit risk} \textperiodcentered{} \tr{Business Intelligence}{Business intelligence} \textperiodcentered{} \tr{Análisis de datos}{Data analysis} \textperiodcentered{} \tr{Pronóstico de venta}{Sales forecasting} \textperiodcentered{} \tr{Finanzas cuantitativas}{Quantitative finance} \textperiodcentered{} \tr{Machine learning aplicado}{Applied machine learning} \textperiodcentered{} \tr{Visión artificial}{Computer vision} \textperiodcentered{} \tr{Desarrollo de software}{Software development}
+\smallskip
+\textbf{\tr{IA aplicada:}{Applied AI:}} \tr{desarrollo y análisis asistidos por IA desde terminal (Claude Code), prompt engineering}{AI-assisted development and analysis from the terminal (Claude Code), prompt engineering}
 
 %==================== IDIOMAS ====================
 
 \cvsection{\tr{Idiomas}{Languages}}
 
-\textbf{\tr{Español:}{Spanish:}} \tr{Nativo}{Native}
-
-\smallskip
-\textbf{\tr{Inglés:}{English:}} \tr{Avanzado}{Advanced}
+\tr{Español (nativo) \textperiodcentered{} Inglés (avanzado)}{Spanish (native) \textperiodcentered{} English (advanced)}
 
 \end{paracol}
 \justifying\hyphenpenalty=50\exhyphenpenalty=50
-
-%==================== ANCHO COMPLETO ====================
 
 %==================== EXPERIENCIA ====================
 
 \cvsection{\tr{Experiencia Laboral}{Work Experience}}
 
-\cvevent{\tr{Auxiliar de Datos BI}{BI Data Associate}}{CLOE}{\tr{Agosto 2026 -- Actual}{August 2026 -- Present}}{}
+\cvevent{\tr{Analista de Datos BI}{BI Data Analyst}}{CLOE}{\tr{Agosto 2026 -- Actual}{August 2026 -- Present}}{}
 \begin{itemize}
-\item \tr{Desarrollo de \textbf{tableros de Power BI} desde cero para Retail, Comercial y Producto (SQL Server, Power Query, DAX), sustituyendo los reportes en Excel por consultas de autoservicio.}{Built \textbf{Power BI dashboards} from scratch for Retail, Commercial, and Product (SQL Server, Power Query, DAX), replacing Excel-based reports with self-service queries.}
-\item \tr{Optimización del tablero de producto mediante el rediseño del modelo de datos y almacenamiento Dual, reduciendo su tiempo de carga de \textbf{$\sim$120\,s a $\sim$40\,s ($-$67\%)} y eliminando fallos por memoria.}{Optimized the product dashboard by redesigning the data model and using Dual storage, cutting load time from \textbf{$\sim$120\,s to $\sim$40\,s ($-$67\%)} and eliminating memory failures.}
-\item \tr{Asignación de la cuota anual de venta, de millones de pesos, para \textbf{más de 370 tiendas departamentales} (Liverpool, Sears, Sanborns, El Palacio de Hierro) mediante ponderación histórica y optimización con Solver.}{Allocated the multi-million-peso annual sales quota across \textbf{370+ department stores} (Liverpool, Sears, Sanborns, El Palacio de Hierro) using historical weighting and Solver optimization.}
-\item \tr{Desarrollo en curso de un \textbf{ensamble de modelos de pronóstico} de venta diaria para \textbf{54 tiendas propias}, integrando variables de clima, tráfico aéreo, estacionalidad y días festivos, para fijar metas por tienda.}{Ongoing development of an \textbf{ensemble of forecasting models} for daily sales across \textbf{54 company-owned stores}, incorporating weather, air traffic, seasonality, and holiday features to set store targets.}
-\item \tr{Reportes semanales y mensuales para dirección sobre venta, conversión y desplazamiento de producto, con \textbf{alertas de reabastecimiento} para tiendas con menos de 2 meses de inventario.}{Weekly and monthly reports for management on sales, conversion, and product sell-through, with \textbf{restocking alerts} for stores with under 2 months of inventory.}
+\item \tr{Desarrollo del \textbf{primer modelo de pronóstico de venta de la empresa} para 54 tiendas propias (boutiques y outlets): un ensamble en el que una red neuronal en PyTorch combina \textbf{Chronos-2}, LightGBM, Random Forest, una red MLP (Scikit-learn) y modelos de tendencia con filtro de Kalman. \textbf{Redujo el error en la venta acumulada de 12--25\% (metas fijas) a 5\%}, con 16\% de error absoluto por tienda y WAPE de 29\% a nivel tienda-día.}{Built the \textbf{company's first sales forecasting model} for 54 company-owned stores (boutiques and outlets): an ensemble in which a PyTorch neural network stacks \textbf{Chronos-2}, LightGBM, Random Forest, an MLP (Scikit-learn), and Kalman-filter trend models. \textbf{Cut the cumulative sales estimation error from 12--25\% (fixed targets) to 5\%}, with 16\% absolute error per store and 29\% WAPE at the store-day level.}
+\item \tr{\textbf{Automatización del pipeline de pronóstico}: actualización diaria desde SQL Server con un clic, reconstrucción incremental de los últimos 4 meses solo en los días con cambios y confirmación obligatoria de ventas atípicas (3 o más veces lo habitual), con resultados en un tablero HTML.}{\textbf{Automated the forecasting pipeline}: one-click daily refresh from SQL Server, incremental rebuild of the last 4 months only on days with changes, and mandatory confirmation of outlier sales (3x or more the usual), with results delivered in an HTML dashboard.}
+\item \tr{\textbf{Análisis de elasticidad por nivel de rebaja} que demostró que un mayor descuento no generaba mayor venta e identificó el nivel de máxima utilidad, con \textbf{impacto directo en la estrategia de promociones}.}{\textbf{Markdown elasticity analysis} showing that deeper discounts did not drive higher sales and identifying the most profitable discount level, \textbf{directly shaping the company's promotion strategy}.}
+\item \tr{Presentaciones ejecutivas para dirección (Python, Matplotlib, Seaborn) con los indicadores clave del negocio, incluido el análisis de productos más vendidos y de la cadena de compra del cliente para enfocar el surtido.}{Executive presentations for leadership (Python, Matplotlib, Seaborn) on key business metrics, including best-seller and customer purchase-path analyses to focus the product assortment.}
+\item \tr{Diseño de 3 \textbf{tableros de Power BI} desde cero para Retail, Comercial y Producto (SQL Server, Power Query, DAX) que sustituyeron los reportes manuales en Excel; el rediseño del modelo de datos redujo la carga del tablero de producto de 120\,s a 40\,s (\textbf{$-$67\%}).}{Designed 3 \textbf{Power BI dashboards} from scratch for Retail, Commercial, and Product (SQL Server, Power Query, DAX), replacing manual Excel reports; a data model redesign cut the product dashboard's load time from 120\,s to 40\,s (\textbf{$-$67\%}).}
+\item \tr{Asignación de la cuota anual de venta para \textbf{más de 370 tiendas departamentales} (Liverpool, Sears, El Palacio de Hierro) con ponderación histórica y optimización en Solver.}{Allocated the annual sales quota across \textbf{370+ department stores} (Liverpool, Sears, El Palacio de Hierro) using historical weighting and Solver optimization.}
 \end{itemize}
 
-
 \divider
-
 
 \cvevent{\tr{Analista Financiero}{Financial Analyst}}{World Vest Base}{\tr{Mayo 2026 -- Julio 2026}{May 2026 -- July 2026}}{}
 \begin{itemize}
-\item \tr{Evaluación integral de \textbf{más de 150 empresas públicas} de México, Chile, Argentina y Colombia, comprendiendo el análisis de sus estados financieros y de factores cualitativos determinantes para su desempeño.}{Comprehensive evaluation of \textbf{150+ public companies} from Mexico, Chile, Argentina, and Colombia, including the analysis of their financial statements and of the qualitative factors that drive their performance.}
-\item \tr{Estructuración y depuración de información corporativa, garantizando la integridad y vigencia de la base de datos institucional.}{Structuring and cleaning of corporate information, ensuring the integrity and accuracy of the institutional database.}
-\item \tr{Generación de reportes analíticos sobre la situación de cada empresa, proporcionando información estratégica que fundamenta las decisiones de inversión.}{Generation of analytical reports on each company's situation, providing strategic insights that support investment decisions.}
+\item \tr{Análisis de estados financieros y factores cualitativos de \textbf{más de 150 empresas públicas} de México, Chile, Argentina y Colombia.}{Analyzed financial statements and qualitative factors of \textbf{150+ public companies} in Mexico, Chile, Argentina, and Colombia.}
+\item \tr{Reportes de situación por empresa como insumo para decisiones de inversión, y depuración de la base de datos institucional.}{Company status reports supporting investment decisions, and cleaning of the institutional database.}
 \end{itemize}
 
 \divider
 
-\cvevent{\tr{Técnico del Área de Impresión y Encargado de Desarrollo de Software}{Printing Area Technician and Software Development Lead}}{ASISA}{2017 -- 2026}{}
+\cvevent{\tr{Encargado de Desarrollo de Software y del Área de Impresión}{Software Development Lead and Printing Area Lead}}{ASISA}{2017 -- 2026}{}
 \begin{itemize}
-\item \tr{Diagnóstico y reparación de impresoras de inyección de tinta y de matriz de punto (sistemas de tinta, encoders, rodillos de tracción, bujes) y de no-breaks a nivel componente (soldadura y cambio de baterías); ascenso del área de calidad a encargado del área de impresión en un año.}{Diagnosis and repair of inkjet and dot-matrix printers (ink systems, encoders, feed rollers, bushings) and component-level UPS repair (soldering and battery replacement); promoted from quality control to lead of the printing area within one year.}
-\item \tr{Desarrollo integral de un \textbf{sistema de control interno} (React, TypeScript, Django, PostgreSQL y Docker) para \textbf{digitalizar el flujo de servicio} y sustituir las órdenes en papel: registro del cliente en tableta, órdenes con código QR, asignación a áreas de trabajo, seguimiento de diagnósticos, tiempos y personal, e historial de reparaciones por número de serie; desplegado en un \textbf{servidor Linux configurado y administrado} con acceso remoto por SSH. En etapa final de desarrollo y \textbf{utilizado por $\sim$8 empleados}.}{End-to-end development of an \textbf{internal management system} (React, TypeScript, Django, PostgreSQL, and Docker) to \textbf{digitize the service workflow} and replace paper work orders: customer check-in on a tablet, QR-coded work orders, assignment to work areas, tracking of diagnostics, turnaround times, and staff, and repair history by serial number; deployed on a \textbf{self-configured and administered Linux server} with remote SSH access. In its final development stage and \textbf{used by $\sim$8 employees}.}
-\item \tr{Implementación de \textbf{módulos de análisis de datos y de finanzas para dirección}, que reemplazan los cálculos en Excel, junto con autenticación de empleados, cifrado de información y un \textbf{programa de recompensas por QR} asociado a cada cliente.}{Implementation of \textbf{data analytics and finance modules for management}, replacing Excel-based calculations, along with employee authentication, data encryption, and a \textbf{QR-based rewards program} linked to each customer.}
+\item \tr{Desarrollo full-stack de un \textbf{sistema de órdenes de servicio} (React, TypeScript, Django, PostgreSQL, Docker) que sustituyó las órdenes en papel; desplegado en un servidor Linux propio y \textbf{usado por 8 empleados}.}{Full-stack development of a \textbf{service order system} (React, TypeScript, Django, PostgreSQL, Docker) that replaced paper work orders; deployed on a self-managed Linux server and \textbf{used by 8 employees}.}
+\item \tr{Módulos de análisis de datos y finanzas para dirección que reemplazaron los cálculos en Excel.}{Data analytics and finance modules for management that replaced Excel-based calculations.}
+\item \tr{Ascenso a encargado del área de impresión en un año; reparación de equipos a nivel componente.}{Promoted to lead of the printing area within one year; component-level equipment repair.}
 \end{itemize}
 
 %==================== PROYECTOS ====================
 
 \cvsection{\tr{Proyectos}{Projects}}
 
-\cvevent{Mean-Reverting Portfolio}{\tr{PAP – Proyecto de Aplicación Profesional}{PAP – Professional Application Project}}{}{}
 \begin{itemize}
-\item \tr{Construcción en Python de portafolios con grupos de activos \textbf{cointegrados}, cuyos precios tienden a moverse juntos y regresar a un valor de equilibrio.}{Construction in Python of portfolios using groups of \textbf{cointegrated} assets whose prices tend to move together and revert to an equilibrium value.}
-\item \tr{Definición de reglas de compra y venta y validación de la estrategia con datos históricos en distintos periodos de mercado.}{Definition of buy and sell rules and validation of the strategy on historical data across different market periods.}
-\item \textbf{\tr{Resultado:}{Result:}} \tr{alternativa de inversión de bajo riesgo con \textbf{$\sim$8.8\% de rendimiento anual}, Sharpe de \textbf{1.18} y máximo drawdown de 18\%.}{low-risk investment alternative with \textbf{$\sim$8.8\% annual return}, a Sharpe of \textbf{1.18}, and a maximum drawdown of 18\%.}
+\item \tr{\textbf{Clasificador de frutas con visión artificial} (MATLAB, CNN de arquitectura propia; ITESO): \textbf{93.7\% de accuracy} sobre 4,545 imágenes y menos de 0.6\,s por evento sin GPU, usando una cámara web de bajo costo en una banda industrial.}{\textbf{Computer vision fruit classifier} (MATLAB, custom CNN architecture; ITESO): \textbf{93.7\% accuracy} on 4,545 images and under 0.6\,s per event without a GPU, using a low-cost webcam on an industrial conveyor belt.}
+\item \tr{\textbf{Modelo de riesgo crediticio} (Python, regresión logística, optimización metaheurística): score interpretable con \textbf{ROC-AUC de 0.75} y tasa de incumplimiento predicha de 29.1\% frente a 29.0\% real.}{\textbf{Credit risk model} (Python, logistic regression, metaheuristic optimization): interpretable score with a \textbf{0.75 ROC-AUC} and a predicted default rate of 29.1\% vs.\ an actual 29.0\%.}
+\item \tr{\textbf{Mean-Reverting Portfolio} (Python, cointegración; PAP): estrategia con backtest de \textbf{8.8\% de rendimiento anual}, Sharpe de 1.18 y drawdown máximo de 18\%.}{\textbf{Mean-Reverting Portfolio} (Python, cointegration; PAP): strategy backtested at \textbf{8.8\% annual return}, a 1.18 Sharpe, and an 18\% maximum drawdown.}
+\item \tr{\textbf{Valuación crediticia de empresas:} análisis de liquidez, apalancamiento y cobertura con recomendación de crédito presentada ante Citi Banamex.}{\textbf{Corporate credit valuation:} liquidity, leverage, and coverage analysis with a credit recommendation presented to Citi Banamex.}
 \end{itemize}
-
-\divider
-
-\cvevent{\tr{Clasificador Automático de Frutas con Visión Artificial}{Automated Fruit Classifier with Computer Vision}}{\tr{Proyecto académico -- Laboratorio de Soluciones Tecnológicas, ITESO}{Academic project -- Technology Solutions Lab, ITESO}}{}{}
-\begin{itemize}
-\item \tr{Diseño e implementación de un sistema de clasificación de frutas (cereza, fresa, frambuesa y banda vacía) sobre una banda transportadora industrial, utilizando una \textbf{cámara web comercial} como alternativa de bajo costo a las cámaras industriales especializadas; software modular desarrollado en MATLAB.}{Design and implementation of a fruit classification system (cherry, strawberry, raspberry, and empty belt) on an industrial conveyor belt, using a \textbf{commercial webcam} as a low-cost alternative to specialized industrial cameras; modular software developed in MATLAB.}
-\item \tr{Arquitectura en tiempo real orientada a eventos: detección por sustracción de fondo con filtros geométricos, máquina de estados con buffer \textit{pre-trigger} y adaptación dinámica del fondo con reinicio automático ante cambios de iluminación, \textbf{eliminando las falsas detecciones de la banda metálica} (inicialmente, un evento falso cada $\sim$3\,s).}{Event-driven real-time architecture: background-subtraction detection with geometric filters, a state machine with a \textit{pre-trigger} buffer, and dynamic background adaptation with automatic reset under lighting changes, \textbf{eliminating false detections caused by the metal belt} (initially one false event every $\sim$3\,s).}
-\item \tr{\textbf{CNN de arquitectura propia} (4 bloques convolucionales) entrenada en CPU con un dataset de \textbf{4{,}545 imágenes} capturadas sobre la banda real, con aumento de datos geométrico y de color (HSV) y partición estratificada fija para evitar fuga de datos.}{\textbf{Custom CNN architecture} (4 convolutional blocks) trained on CPU with a dataset of \textbf{4,545 images} captured on the real belt, with geometric and color (HSV) data augmentation and a fixed stratified split to prevent data leakage.}
-\item \textbf{\tr{Resultado:}{Result:}} \tr{\textbf{93.7\% de accuracy} en prueba (recall de 100\% en banda vacía y mayor a 93\% en cereza y frambuesa), detección 1:1 de frutas en banda sin falsos positivos y \textbf{latencia de 0.4--0.6\,s por evento sin GPU}.}{\textbf{93.7\% test accuracy} (100\% recall on empty belt and above 93\% on cherry and raspberry), 1:1 fruit detection on the belt with no false positives, and \textbf{0.4--0.6\,s latency per event without a GPU}.}
-\end{itemize}
-
-\divider
-
-\cvevent{\tr{Modelo de Riesgo Crediticio}{Credit Risk Model}}{\tr{Proyecto académico y personal}{Academic and personal project}}{}{}
-\begin{itemize}
-\item \tr{Desarrollo en Python de un \textbf{score de riesgo crediticio interpretable} al estilo del Z-Score de Altman: construcción de 11 ratios financieros (endeudamiento, carga de pagos, cobertura de saldo, ahorro) y selección de variables por significancia estadística (regresión logística), correlación y VIF.}{Development in Python of an \textbf{interpretable credit risk score} in the style of the Altman Z-Score: construction of 11 financial ratios (indebtedness, payment burden, balance coverage, savings) and variable selection by statistical significance (logistic regression), correlation, and VIF.}
-\item \tr{Optimización de los pesos del score mediante Monte Carlo, evolución diferencial y \textit{dual annealing}, con validación en esquema de entrenamiento, validación y prueba.}{Optimization of the score weights via Monte Carlo, differential evolution, and \textit{dual annealing}, validated on a train/validation/test scheme.}
-\item \textbf{\tr{Resultado:}{Result:}} \tr{\textbf{$\sim$78\% de accuracy} y \textbf{ROC-AUC de 0.75} en prueba, con una tasa de incumplimiento predicha de 29.1\% frente a 29.0\% real.}{\textbf{$\sim$78\% accuracy} and \textbf{ROC-AUC of 0.75} on test data, with a predicted default rate of 29.1\% vs.\ an actual 29.0\%.}
-\end{itemize}
-
-\divider
-
-\cvevent{\tr{Valuación Crediticia de Empresas}{Corporate Credit Valuation}}{\tr{Proyecto académico presentado en Citi Banamex}{Academic project presented at Citi Banamex}}{}{}
-\begin{itemize}
-\item \tr{Análisis de una empresa cotizada mediante razones de liquidez (razón circulante, prueba ácida), apalancamiento (deuda/capital, deuda neta/EBITDA), cobertura de intereses y flujo de efectivo, con comparación frente a empresas del mismo sector.}{Analysis of a publicly traded company using liquidity ratios (current ratio, quick ratio), leverage (debt-to-equity, net debt/EBITDA), interest coverage, and cash flow, benchmarked against peers in the same sector.}
-\item \textbf{\tr{Resultado:}{Result:}} \tr{recomendación de crédito con condiciones de financiamiento propuestas, presentada ante Citi Banamex.}{credit recommendation with proposed financing terms, presented to Citi Banamex.}
-\end{itemize}
-
-
-
 
 \end{document}

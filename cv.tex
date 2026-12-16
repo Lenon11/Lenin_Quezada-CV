@@ -9,6 +9,13 @@
 %  Ambos idiomas viven juntos, así nunca se desincronizan.
 % ============================================================================
 
+% ---- Metadatos del PDF (título/autor que ven el navegador y los ATS) ----
+\begin{filecontents*}[overwrite]{\jobname.xmpdata}
+\Title{Lenin Adair Quezada Gómez - CV}
+\Author{Lenin Adair Quezada Gómez}
+\Keywords{Data Analyst\sep Machine Learning\sep Business Intelligence\sep Power BI\sep SQL Server\sep Python}
+\end{filecontents*}
+
 % ---- Detección de idioma (debe ir ANTES de \documentclass) ----
 \newif\ifEN
 \ifdefined\CVEN\ENtrue\fi
@@ -161,7 +168,7 @@ I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine 
 
 \cvsection{\tr{Educación}{Education}}
 
-\cvevent{\tr{Ingeniería Financiera}{Financial Engineering}}{ITESO Universidad Jesuita de Guadalajara}{2022 -- 2026}{}
+\cvevent{\tr{Ingeniería Financiera}{Financial Engineering}}{ITESO Universidad Jesuita de Guadalajara}{2022 -- \tr{Julio 2026}{July 2026}}{}
 \begin{itemize}
 \item \textbf{\tr{Promedio: 95.0 / 100.}{GPA: 95.0 / 100.}} \tr{Áreas: finanzas cuantitativas, riesgo de crédito, econometría, machine learning, ciencia de datos y optimización.}{Areas: quantitative finance, credit risk, econometrics, machine learning, data science, and optimization.}
 \end{itemize}
@@ -224,9 +231,10 @@ I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine 
 \item \tr{Reportes de situación por empresa como insumo para decisiones de inversión, y depuración de la base de datos institucional.}{Company status reports supporting investment decisions, and cleaning of the institutional database.}
 \end{itemize}
 
+\Needspace{14\baselineskip}
 \divider
 
-\cvevent{\tr{Encargado de Desarrollo de Software y del Área de Impresión}{Software Development Lead and Printing Area Lead}}{ASISA}{2017 -- 2026}{}
+\cvevent{\tr{Encargado de Desarrollo de Software y del Área de Impresión}{Software Development Lead and Printing Area Lead}}{ASISA}{2017 -- 2025}{}
 \begin{itemize}
 \item \tr{Desarrollo full-stack de un \textbf{sistema de órdenes de servicio} (React, TypeScript, Django, PostgreSQL, Docker) que sustituyó las órdenes en papel; desplegado en un servidor Linux propio y \textbf{usado por 8 empleados}.}{Full-stack development of a \textbf{service order system} (React, TypeScript, Django, PostgreSQL, Docker) that replaced paper work orders; deployed on a self-managed Linux server and \textbf{used by 8 employees}.}
 \item \tr{Módulos de análisis de datos y finanzas para dirección que reemplazaron los cálculos en Excel.}{Data analytics and finance modules for management that replaced Excel-based calculations.}
@@ -240,7 +248,7 @@ I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine 
 \begin{itemize}
 \item \tr{\textbf{Clasificador de frutas con visión artificial} (MATLAB, CNN de arquitectura propia; ITESO): \textbf{93.7\% de accuracy} sobre 4,545 imágenes y menos de 0.6\,s por evento sin GPU, usando una cámara web de bajo costo en una banda industrial.}{\textbf{Computer vision fruit classifier} (MATLAB, custom CNN architecture; ITESO): \textbf{93.7\% accuracy} on 4,545 images and under 0.6\,s per event without a GPU, using a low-cost webcam on an industrial conveyor belt.}
 \item \tr{\textbf{Modelo de riesgo crediticio} (Python, regresión logística, optimización metaheurística): score interpretable con \textbf{ROC-AUC de 0.75} y tasa de incumplimiento predicha de 29.1\% frente a 29.0\% real.}{\textbf{Credit risk model} (Python, logistic regression, metaheuristic optimization): interpretable score with a \textbf{0.75 ROC-AUC} and a predicted default rate of 29.1\% vs.\ an actual 29.0\%.}
-\item \tr{\textbf{Mean-Reverting Portfolio} (Python, cointegración; PAP): estrategia con backtest de \textbf{8.8\% de rendimiento anual}, Sharpe de 1.18 y drawdown máximo de 18\%.}{\textbf{Mean-Reverting Portfolio} (Python, cointegration; PAP): strategy backtested at \textbf{8.8\% annual return}, a 1.18 Sharpe, and an 18\% maximum drawdown.}
+\item \tr{\textbf{Mean-Reverting Portfolio} (Python, cointegración; ITESO): estrategia con backtest de \textbf{8.8\% de rendimiento anual}, Sharpe de 1.18 y drawdown máximo de 18\%.}{\textbf{Mean-Reverting Portfolio} (Python, cointegration; ITESO): strategy backtested at \textbf{8.8\% annual return}, a 1.18 Sharpe, and an 18\% maximum drawdown.}
 \item \tr{\textbf{Valuación crediticia de empresas:} análisis de liquidez, apalancamiento y cobertura con recomendación de crédito presentada ante Citi Banamex.}{\textbf{Corporate credit valuation:} liquidity, leverage, and coverage analysis with a credit recommendation presented to Citi Banamex.}
 \end{itemize}
 

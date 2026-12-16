@@ -67,7 +67,7 @@
 
 % ---- Optimización de espacio (mismo estilo, ritmo vertical más compacto) ----
 % Compactar listas
-\setlist[itemize]{leftmargin=1.2em, topsep=1pt, partopsep=0pt, itemsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=1pt, partopsep=0pt, itemsep=3pt, parsep=0pt}
 
 % Encabezado de sección con menos aire (bigskip -> medskip, medskip -> smallskip)
 \renewcommand{\cvsection}[2][]{%
@@ -101,7 +101,7 @@
 \renewcommand{\divider}{\smallskip\textcolor{body!30}{\hdashrule{\linewidth}{0.6pt}{0.5ex}}\smallskip}
 
 % Interlineado ligeramente más compacto
-\linespread{0.95}
+\linespread{1.0}
 
 \iftutex
   \setmainfont{Roboto Slab}
@@ -114,7 +114,7 @@
 \fi
 
 \definecolor{SlateGrey}{HTML}{2E2E2E}
-\definecolor{LightGrey}{HTML}{666666}
+\definecolor{LightGrey}{HTML}{4D4D4D}
 \definecolor{DarkBlue}{HTML}{0F3D5E}
 \definecolor{AccentBlue}{HTML}{1D70A2}
 
@@ -143,7 +143,7 @@
 \personalinfo{
   \email{quezada.lenin@outlook.com}
   \phone{+52 33 1418 5861}
-  \location{\tr{Guadalajara, Jalisco, México}{Guadalajara, Jalisco, Mexico}}\newline
+  \location{\tr{Guadalajara, Jalisco, México}{Guadalajara, Jalisco, Mexico}}\\[3pt]
   \linkedin{linkedin.com/in/lenin-quezada-6b77a63a8}{https://linkedin.com/in/lenin-quezada-6b77a63a8}
   \github{github.com/Lenon11}{https://github.com/Lenon11}
 }
@@ -230,8 +230,8 @@
 \item \tr{Reportes de situación por empresa como insumo para decisiones de inversión, y depuración de la base de datos institucional.}{Company status reports supporting investment decisions, and cleaning of the institutional database.}
 \end{itemize}
 
-\divider
-\Needspace{14\baselineskip}
+% Hoja 2: ASISA completo + Proyectos (sin separador suelto al final de la hoja 1)
+\newpage
 
 \cvevent{\tr{Encargado de Desarrollo de Software y del Área de Impresión}{Software Development Lead and Printing Area Lead}}{ASISA}{2017 -- 2025}{}
 \begin{itemize}

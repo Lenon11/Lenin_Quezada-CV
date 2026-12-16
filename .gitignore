@@ -15,3 +15,6 @@ cv_en.tex
 cv.pdf
 cv_en.pdf
 *.xmpdata
+
+# Compilación local de prueba (build.sh)
+build/

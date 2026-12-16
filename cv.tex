@@ -72,7 +72,7 @@
 % Encabezado de sección con menos aire (bigskip -> medskip, medskip -> smallskip)
 \renewcommand{\cvsection}[2][]{%
   \Needspace{8\baselineskip}%
-  \nointerlineskip\smallskip%
+  \par\addvspace{\medskipamount}%
   \ifstrequal{#1}{}{}{\marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright\input{#1}}}%
   {\color{heading}\cvsectionfont\MakeUppercase{#2}}\\[-1.2ex]%
   {\color{headingrule}\rule{\linewidth}{2pt}\par}\smallskip
@@ -201,7 +201,6 @@ I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine 
 
 %==================== IDIOMAS ====================
 
-\medskip % tras un párrafo (no lista) el título quedaba pegado al texto
 \cvsection{\tr{Idiomas}{Languages}}
 
 \tr{Español (nativo) \textperiodcentered{} Inglés (avanzado)}{Spanish (native) \textperiodcentered{} English (advanced)}
@@ -231,8 +230,8 @@ I am a \textbf{Financial Engineer} focused on \textbf{data analysis and machine 
 \item \tr{Reportes de situación por empresa como insumo para decisiones de inversión, y depuración de la base de datos institucional.}{Company status reports supporting investment decisions, and cleaning of the institutional database.}
 \end{itemize}
 
-\Needspace{14\baselineskip}
 \divider
+\Needspace{14\baselineskip}
 
 \cvevent{\tr{Encargado de Desarrollo de Software y del Área de Impresión}{Software Development Lead and Printing Area Lead}}{ASISA}{2017 -- 2025}{}
 \begin{itemize}
